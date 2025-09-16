@@ -1,0 +1,9 @@
+cloud_tools:
+  restart: unless-stopped
+  image: cloud_tools:latest
+  volumes:
+    - /var/log/supervisor/:/var/log/supervisor/
+    - /sys/fs/cgroup:/sys/fs/cgroup
+  ports:
+    - "8040:80"
+  hostname: cloud-tools

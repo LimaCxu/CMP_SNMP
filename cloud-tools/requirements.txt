@@ -1,0 +1,11 @@
+redis
+SQLAlchemy
+oss2
+opssdk
+fire
+shortuuid
+pycryptodome
+requests==2.24.0
+tornado==6.1
+PyJWT==1.7.1
+PyMySQL==0.9.3

@@ -1,0 +1,17 @@
+version: "3.8"
+networks:
+    cloud:
+services:
+  cloud_cmdb:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-cmdb:1.0.0
+    volumes:
+      - /var/log/supervisor/:/var/log/supervisor/
+      - /sys/fs/cgroup:/sys/fs/cgroup
+    ports:
+      - "8050:80"
+    hostname: cloud-cmdb
+    networks:
+      - cloud

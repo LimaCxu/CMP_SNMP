@@ -1,0 +1,37 @@
+{
+  "id": "1915953",
+  "name": "no name",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "5240372",
+      "name": "阿里云",
+      "font_class": "aliyun",
+      "unicode": "e678",
+      "unicode_decimal": 59000
+    },
+    {
+      "icon_id": "5554614",
+      "name": "aws",
+      "font_class": "aws",
+      "unicode": "e60b",
+      "unicode_decimal": 58891
+    },
+    {
+      "icon_id": "11740716",
+      "name": "华为云-单体",
+      "font_class": "huaweiyun-danti",
+      "unicode": "e6c8",
+      "unicode_decimal": 59080
+    },
+    {
+      "icon_id": "15567022",
+      "name": "腾讯云",
+      "font_class": "tengxunyun",
+      "unicode": "eb86",
+      "unicode_decimal": 60294
+    }
+  ]
+}

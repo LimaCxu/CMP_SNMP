@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>聊天室</title>
+</head>
+<script src="http://libs.baidu.com/jquery/2.1.4/jquery.min.js"></script>
+<body>
+    <div id="contents" style="height:500px;overflow:auto;"></div>
+    <div>
+        <textarea id="msg"></textarea>
+        <a href="javascript:;" onclick="sendMsg()">发送</a>
+    </div>
+    <script type="text/javascript">
+        var ws = new WebSocket("ws://127.0.0.1:8002/chat");
+        ws.onmessage = function(e) {
+            // console.log(e.data)
+        	$("#contents").append("<p>" + e.data + "</p>");
+        }
+      	function sendMsg() {
+        	var msg = $("#msg").val();
+			ws.send('1');
+			$("#msg").val("");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+codo:
+  restart: unless-stopped
+  image:  registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-frontend:1.0.0
+  ports:
+    - "80:80"
+    - "443:443"

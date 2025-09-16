@@ -1,0 +1,5 @@
+cloud_cron:
+  restart: unless-stopped
+  image: cloud_cron_image
+  ports:
+    - "9900:9900

@@ -1,0 +1,137 @@
+version: "3.8"
+networks:
+    cloud:
+services:
+  cloud-redis:
+    image: redis:4
+    env_file:
+      - ./env.sh
+    hostname: cloud-redis
+    ports:
+      - 6379:6379
+    restart: unless-stopped
+    #command: redis-server --requirepass '${REDIS_PASSWORD}'
+    command: redis-server --requirepass cWCVKJ7ZHUK12mVbivUf
+    networks:
+      - cloud
+
+  cloud-rabbitmq:
+    restart: unless-stopped
+    env_file:
+      - ./env.sh
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+    networks:
+      - cloud
+
+  cloud-mysql:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-mysql
+    image: mysql:5.7 
+    volumes:
+      - ../sql/create_database.sql:/docker-entrypoint-initdb.d/create_database.sql
+      - /var/opt/mysql/data:/var/lib/mysql
+    ports:
+    - "3306:3306"
+    networks:
+      - cloud
+
+  cloud-cmdb:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-cmdb
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-cmdb:1.1.0
+    ports:
+    - "8050:80"
+    hostname: cloud-cmdb
+    networks:
+      - cloud
+
+  cloud-task:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-task
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-task:1.1.0
+    ports:
+      - "8020:80"
+    networks:
+      - cloud
+  cloud-cron:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-cron
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-cron:1.1.0
+    ports:
+      - "9900:9900"
+    networks:
+      - cloud
+
+  cloud-tools:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-tools
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-tools:1.1.0
+    ports:
+      - "8040:80"
+    networks:
+      - cloud
+
+  cloud-kerrigan:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-kerrigan
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-kerrigan:1.1.0
+    ports:
+      - "8030:80"
+    networks:
+      - cloud
+
+  cloud-admin:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-admin
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-admin:1.1.0
+    ports:
+      - "8010:80"
+    networks:
+      - cloud
+
+  cloud-gateway:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-gateway
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-gateway:1.0.0
+    ports:
+      - "8888:80"
+    networks:
+      - cloud
+
+  cloud-frontend:
+    env_file:
+      - ./env.sh
+    restart: unless-stopped
+    hostname: cloud-frontend
+    image: registry.cn-qingdao.aliyuncs.com/cloud_ygj/cloud-frontend:1.1.0
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - cloud
+  webterminal:
+    image: webterminal/webterminallte:latest
+    hostname: webterminal
+    ports:
+      - "8080:80"
+    networks:
+      - cloud

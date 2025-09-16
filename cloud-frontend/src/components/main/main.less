@@ -1,0 +1,129 @@
+.main{
+  .logo-con{
+    height: 60px  !important;
+    padding: 0px;
+    img{
+      height: 100%;
+      width: 100%;
+      padding: 0px;
+      display: block;
+    }
+  }
+  .header-con{
+    background: #203340;
+    padding: 0 20px;
+    height: 60px;
+    width: 100%;
+  }
+  .main-layout-con{
+    height: 100%;
+    overflow: hidden;
+  }
+  .main-content-con{
+    height: ~"calc(100% - 60px)";
+    overflow: hidden;
+  }
+  .tag-nav-wrapper{
+    padding: 0;
+    height:40px;
+    background:#F0F0F0;
+  }
+  .content-wrapper{
+    padding: 18px;
+    height: ~"calc(100% - 80px)";
+    overflow: auto;
+  }
+  .left-sider{
+    .ivu-layout-sider-children{
+      overflow-y: scroll;
+      margin-right: -18px;
+    }
+  }
+}
+.ivu-menu-item > i{
+  margin-right: 12px !important;
+}
+.ivu-menu-submenu > .ivu-menu > .ivu-menu-item > i {
+  margin-right: 8px !important;
+}
+.collased-menu-dropdown{
+  width: 100%;
+  margin: 0;
+  line-height: normal;
+  padding: 7px 0 6px 16px;
+  clear: both;
+  font-size: 12px !important;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+  &:hover{
+    background: #000;
+  }
+  & * {
+    color: #515a6e;
+  }
+  .ivu-menu-item > i{
+    margin-right: 12px !important;
+  }
+  .ivu-menu-submenu > .ivu-menu > .ivu-menu-item > i {
+    margin-right: 8px !important;
+  }
+}
+
+.ivu-select-dropdown.ivu-dropdown-transfer{
+  max-height: 400px;
+}
+.ivu-menu-submenu-title span{
+  color:#656464;
+}
+.ivu-menu-submenu-title .ivu-icon{
+  color:#656464;
+}
+.ivu-menu-item span{
+  color:#656464;
+}
+.ivu-menu-item{
+  &:hover{
+    background:#017dff2e;
+  }
+  // span:hover{
+  //   color:#2d8cf0;
+  // }
+  // i:hover{
+  //   color:#2d8cf0;
+  // }
+}
+.ivu-menu-item .ivu-icon{
+  color:#656464;
+}
+.ivu-menu{
+  background:#fff;
+}
+.header-bar{
+  color:#fff;
+}
+.sider-trigger-a{
+  color:#fff;
+}
+.ivu-breadcrumb{
+  color:#fff;
+}
+.ivu-breadcrumb-item-link{
+  color:#fff;
+}
+.ivu-breadcrumb a{
+  color:#fff !important;
+}
+.ivu-menu-child-item-active .ivu-menu-submenu-title span{
+  color:#2b85e4 !important;
+}
+.ivu-menu-child-item-active .ivu-menu-submenu-title .ivu-icon{
+  color:#2b85e4 !important;
+}
+.ivu-menu-item-selected {
+  background:#017dff2e !important;
+}
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu):after{
+  width:5px !important;
+}
